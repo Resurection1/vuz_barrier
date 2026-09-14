@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="ru">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Анализ шлагбаума на парковке</title><link rel="stylesheet" href="/static/style.css"><script src="/static/app.js" defer></script></head>
+<body>
+<header><div class="brand"><span class="logo" aria-hidden="true">Ш</span><span>Компьютерное зрение<small>Анализ парковки</small></span></div><span id="health" class="badge">Загрузка модели…</span></header>
+<main>
+<section class="intro"><p class="eyebrow">ОБНАРУЖЕНИЕ ОБЪЕКТОВ</p><h1>Есть ли шлагбаум<br>на парковке?</h1><p>Загрузите фотографию или короткое видео. Модель выделит шлагбаумы рамками и сохранит результат анализа.</p></section>
+<div class="workspace">
+<section class="panel controls"><h2>Новый анализ</h2>
+<form id="upload-form">
+<label class="dropzone" id="dropzone" for="file"><span class="upload-icon" aria-hidden="true">↑</span><strong>Выберите файл</strong><span>или перетащите его сюда</span><small>Фото или видео · до 50 МБ</small></label>
+<input id="file" name="file" type="file" accept=".jpg,.jpeg,.png,.bmp,.webp,.mp4,.avi,.mov,.mkv" required>
+<p id="filename" class="filename">Файл не выбран</p>
+<label class="slider-label" for="confidence">Порог уверенности <output id="confidence-value">50%</output></label>
+<input type="range" id="confidence" min="5" max="95" value="50" step="5">
+<p class="hint">Более высокий порог отсекает слабые обнаружения, но может увеличить число пропусков.</p>
+<button id="process" class="primary" type="submit" disabled>Запустить обработку</button>
+<p id="progress" class="hint" role="status" aria-live="polite"></p>
+<p class="hint">Видео: до 30 секунд и 900 кадров. Результат сохраняется без звука.</p>
+</form>
+<p id="error" class="error" role="alert" hidden></p>
+</section>
+<section class="panel result-panel"><div class="section-top"><h2>Результат анализа</h2><span id="result-status" class="badge">Ожидание файла</span></div>
+<div id="empty" class="empty"><div class="frame-icon" aria-hidden="true"></div><h3>Здесь появится результат</h3><p>Изображение с рамками или обработанное видео</p></div>
+<div id="result" hidden>
+<img id="result-image" alt="Обработанное изображение с рамками обнаруженных шлагбаумов" hidden>
+<video id="result-video" controls playsinline hidden></video>
+<div class="stats"><div><span id="count-label">Шлагбаумов</span><strong id="count">—</strong></div><div><span>Уверенность до</span><strong id="best">—</strong></div><div><span>Обработка</span><strong id="timing">—</strong></div></div>
+<p id="result-note" class="hint"></p><p class="hint">Уверенность относится к отдельному обнаружению и не является точностью модели на наборе данных.</p>
+<div class="actions"><a id="download" class="button" download>Скачать результат</a><a id="export-one" class="button secondary">Отчёт Excel</a></div>
+</div>
+</section>
+</div>
+<section class="panel history"><div class="section-top"><div><p class="eyebrow">СОХРАНЁННЫЕ ЗАПРОСЫ</p><h2>История обработки</h2></div><a class="button secondary" href="/api/history/export.xlsx">Вся история в Excel</a></div>
+<div class="table-wrap"><table><thead><tr><th>Файл / дата</th><th>Тип</th><th>Результат</th><th>Время</th><th>Действия</th></tr></thead><tbody id="history-body"></tbody></table></div>
+<div class="pagination"><button id="prev" class="secondary" disabled>Назад</button><span id="page-info"></span><button id="next" class="secondary" disabled>Далее</button></div>
+</section>
+<footer>Учебный проект · Определяется наличие шлагбаума. Положение «открыт / закрыт» не классифицируется.</footer>
+</main>
+</body></html>

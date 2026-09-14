@@ -1,4 +1,10 @@
 # Byte-compiled / optimized / DLL files
+storage/
+*.cache
+runs/detect/retrain*/
+runs/evaluation*/
+
+
 __pycache__/
 *.py[cod]
 *$py.class
